@@ -1,0 +1,209 @@
+<!-- VS Code: Disable HTML/CSS validation for Jinja2 templates -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Outbreak Risk Assessment | SIH 2025</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        body { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); min-height: 100vh; }
+        .result-card { background: rgba(255,255,255,0.95); backdrop-filter: blur(10px); }
+        .risk-meter { width: 200px; height: 200px; margin: 0 auto; position: relative; }
+        .risk-circle { stroke-dasharray: 628; stroke-dashoffset: 628; animation: progress 2s ease-in-out forwards; }
+        .pulse { animation: pulse 2s infinite; }
+        @keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(1.05); } 100% { transform: scale(1); } }
+    </style>
+    
+    <!-- Dynamic CSS with Jinja2 variables -->
+    <style>
+        @keyframes progress { 
+            to { stroke-dashoffset: calc(628 - (628 * {{ result.probability }})); } 
+        }
+        .risk-level-text { color: {{ result.risk_color }}; }
+        .risk-badge { background-color: {{ result.risk_color }}; color: white; }
+    </style>
+</head>
+<body>
+    <div class="container py-4">
+        <!-- Header -->
+        <div class="row mb-4">
+            <div class="col-12">
+                <div class="result-card rounded-4 shadow-lg p-4 text-center">
+                    <h1 class="display-6 fw-bold text-primary mb-2">🌊 Outbreak Risk Assessment</h1>
+                    <p class="lead">{{ result.village_data.village_name }}, {{ result.village_data.state }}</p>
+                    <small class="text-muted">Generated on {{ result.prediction_date }} | Early Warning: {{ result.early_warning_days }}</small>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <!-- Risk Level Card -->
+            <div class="col-lg-6 mb-4">
+                <div class="result-card rounded-4 shadow-lg p-4 text-center">
+                    <h3 class="mb-4">Risk Assessment</h3>
+                    
+                    <!-- Risk Meter -->
+                    <div class="risk-meter mb-4">
+                        <svg width="200" height="200" class="rotate">
+                            <circle cx="100" cy="100" r="90" fill="none" stroke="#e9ecef" stroke-width="20"/>
+                            <circle cx="100" cy="100" r="90" fill="none" stroke="{{ result.risk_color }}" stroke-width="20" 
+                                    class="risk-circle" stroke-linecap="round" transform="rotate(-90 100 100)"/>
+                        </svg>
+                        <div class="position-absolute top-50 start-50 translate-middle text-center">
+                            <div class="h2 fw-bold risk-level-text">{{ result.confidence }}</div>
+                            <small class="text-muted">Risk Level</small>
+                        </div>
+                    </div>
+
+                    <!-- Alert Badge -->
+                    <div class="mb-3">
+                        <span class="badge fs-5 px-4 py-2 pulse risk-badge">
+                            <i class="fas fa-exclamation-triangle me-2"></i>{{ result.risk_level }} RISK
+                        </span>
+                    </div>
+
+                    <!-- Prediction Status -->
+                    {% if result.outbreak_predicted %}
+                    <div class="alert alert-warning">
+                        <i class="fas fa-warning me-2"></i>
+                        <strong>OUTBREAK PREDICTED</strong><br>
+                        Water-borne disease risk detected for population of {{ "{:,}".format(result.population_at_risk) }}
+                    </div>
+                    {% else %}
+                    <div class="alert alert-success">
+                        <i class="fas fa-check-circle me-2"></i>
+                        <strong>LOW RISK DETECTED</strong><br>
+                        Current conditions show minimal outbreak risk
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+
+            <!-- Details & Actions -->
+            <div class="col-lg-6">
+                <!-- Disease Coverage -->
+                <div class="result-card rounded-4 shadow-lg p-4 mb-4">
+                    <h5 class="text-primary mb-3">
+                        <i class="fas fa-virus me-2"></i>Disease Coverage
+                    </h5>
+                    <div class="row">
+                        {% for disease in result.diseases_covered %}
+                        <div class="col-6 mb-2">
+                            <span class="badge bg-info">{{ disease }}</span>
+                        </div>
+                        {% endfor %}
+                    </div>
+                    <small class="text-muted">Model predicts risk for all major water-borne diseases</small>
+                </div>
+
+                <!-- Recommended Actions -->
+                <div class="result-card rounded-4 shadow-lg p-4">
+                    <h5 class="text-primary mb-3">
+                        <i class="fas fa-tasks me-2"></i>Recommended Actions
+                    </h5>
+                    <div class="list-group list-group-flush">
+                        {% for action in result.actions %}
+                        <div class="list-group-item d-flex align-items-center bg-transparent border-0">
+                            <i class="fas fa-arrow-right text-success me-3"></i>
+                            {{ action }}
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Environmental Data Summary -->
+        <div class="row mt-4">
+            <div class="col-12">
+                <div class="result-card rounded-4 shadow-lg p-4">
+                    <h5 class="text-primary mb-4">
+                        <i class="fas fa-chart-bar me-2"></i>Environmental Data Analysis
+                    </h5>
+                    <div class="row">
+                        <div class="col-md-3 mb-3">
+                            <div class="card bg-light h-100">
+                                <div class="card-body text-center">
+                                    <i class="fas fa-tint text-primary fs-2 mb-2"></i>
+                                    <h6>Water Quality</h6>
+                                    <p class="mb-1"><strong>pH:</strong> {{ result.village_data.water_ph }}</p>
+                                    <p class="mb-1"><strong>Turbidity:</strong> {{ result.village_data.water_turbidity }} NTU</p>
+                                    <p class="mb-0"><strong>Bacteria:</strong> {{ "{:,}".format(result.village_data.bacterial_count|int) }} CFU/ml</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <div class="card bg-light h-100">
+                                <div class="card-body text-center">
+                                    <i class="fas fa-cloud-rain text-info fs-2 mb-2"></i>
+                                    <h6>Weather</h6>
+                                    <p class="mb-1"><strong>Rainfall:</strong> {{ result.village_data.rainfall_mm }} mm</p>
+                                    <p class="mb-1"><strong>Temp:</strong> {{ result.village_data.temperature_c }}°C</p>
+                                    <p class="mb-0"><strong>Humidity:</strong> {{ result.village_data.humidity }}%</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <div class="card bg-light h-100">
+                                <div class="card-body text-center">
+                                    <i class="fas fa-map-marker-alt text-warning fs-2 mb-2"></i>
+                                    <h6>Location</h6>
+                                    <p class="mb-1"><strong>Lat:</strong> {{ result.village_data.latitude }}</p>
+                                    <p class="mb-1"><strong>Lon:</strong> {{ result.village_data.longitude }}</p>
+                                    <p class="mb-0"><strong>Pop:</strong> {{ "{:,}".format(result.village_data.population|int) }}</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3 mb-3">
+                            <div class="card bg-light h-100">
+                                <div class="card-body text-center">
+                                    <i class="fas fa-calendar text-success fs-2 mb-2"></i>
+                                    <h6>Season</h6>
+                                    <p class="mb-0">
+                                        {% if result.village_data.is_monsoon %}
+                                        <span class="badge bg-primary">Monsoon Season</span>
+                                        {% else %}
+                                        <span class="badge bg-secondary">Non-Monsoon</span>
+                                        {% endif %}
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="row mt-4">
+            <div class="col-12 text-center">
+                <div class="result-card rounded-4 shadow-lg p-4">
+                    <div class="d-grid gap-2 d-md-flex justify-content-md-center">
+                        <a href="/predict" class="btn btn-primary btn-lg me-md-2">
+                            <i class="fas fa-redo me-2"></i>New Prediction
+                        </a>
+                        <a href="/" class="btn btn-outline-secondary btn-lg">
+                            <i class="fas fa-home me-2"></i>Back to Home
+                        </a>
+                        <button class="btn btn-success btn-lg" onclick="window.print()">
+                            <i class="fas fa-print me-2"></i>Generate Report
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Add some interactive animations
+        document.addEventListener('DOMContentLoaded', function() {
+            // Highlight high-risk elements
+            {% if result.outbreak_predicted %}
+            document.body.style.animation = 'pulse 3s infinite';
+            {% endif %}
+        });
+    </script>
+</body>
+</html>

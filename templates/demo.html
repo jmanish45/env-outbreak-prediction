@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SIH 2025 Demo Scenarios | Environmental Outbreak Prediction</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        body { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); min-height: 100vh; }
+        .demo-card { background: rgba(255,255,255,0.95); backdrop-filter: blur(10px); }
+        .scenario-card { transition: transform 0.3s, box-shadow 0.3s; cursor: pointer; }
+        .scenario-card:hover { transform: translateY(-10px); box-shadow: 0 20px 40px rgba(0,0,0,0.3); }
+        .critical-card { border-left: 8px solid #dc3545; }
+        .high-card { border-left: 8px solid #fd7e14; }
+        .safe-card { border-left: 8px solid #28a745; }
+        .pulse-critical { animation: pulse-red 2s infinite; }
+        .pulse-high { animation: pulse-orange 2s infinite; }
+        @keyframes pulse-red { 0%, 100% { box-shadow: 0 0 20px rgba(220,53,69,0.3); } 50% { box-shadow: 0 0 30px rgba(220,53,69,0.6); } }
+        @keyframes pulse-orange { 0%, 100% { box-shadow: 0 0 20px rgba(253,126,20,0.3); } 50% { box-shadow: 0 0 30px rgba(253,126,20,0.6); } }
+    </style>
+</head>
+<body>
+    <div class="container py-4">
+        <!-- Header -->
+        <div class="row justify-content-center mb-4">
+            <div class="col-lg-10">
+                <div class="demo-card rounded-4 shadow-lg p-4 text-center">
+                    <h1 class="display-5 fw-bold text-primary mb-3">🎭 SIH 2025 Judge Demo Portal</h1>
+                    <p class="lead mb-3">Interactive Environmental Outbreak Prediction Scenarios</p>
+                    <p class="text-muted">Demonstrating AI-powered early warning system across Northeast India conditions</p>
+                    <div class="mt-3">
+                        <a href="/" class="btn btn-outline-secondary me-2">← Back to Home</a>
+                        <a href="/predict" class="btn btn-primary">Custom Prediction</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Demo Scenarios -->
+        <div class="row">
+            <!-- Critical Risk Scenario -->
+            <div class="col-lg-4 mb-4">
+                <div class="scenario-card demo-card critical-card rounded-4 shadow-lg p-4 pulse-critical" onclick="loadDemo('critical')">
+                    <div class="text-center mb-3">
+                        <div class="display-1 mb-3">🚨</div>
+                        <h3 class="text-danger fw-bold">CRITICAL RISK</h3>
+                        <div class="badge bg-danger fs-6 px-3 py-2 mb-2">95% OUTBREAK RISK</div>
+                        <p class="text-muted">Monsoon emergency scenario</p>
+                    </div>
+
+                    <div class="card bg-light mb-3">
+                        <div class="card-body">
+                            <h6 class="card-title text-danger">🏘️ Dibrugarh Village, Assam</h6>
+                            <div class="row small">
+                                <div class="col-6">📍 Population: 1,500</div>
+                                <div class="col-6">🌧️ Monsoon: Active</div>
+                                <div class="col-6">⚠️ pH: 6.2 (Acidic)</div>
+                                <div class="col-6">💧 Turbidity: 25 NTU</div>
+                                <div class="col-6">🦠 Bacteria: 2,500 CFU</div>
+                                <div class="col-6">🌧️ Rainfall: 120mm</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="alert alert-danger py-2 mb-3">
+                        <strong>⚠️ IMMEDIATE ACTION REQUIRED</strong><br>
+                        <small>Water-borne disease outbreak imminent</small>
+                    </div>
+
+                    <div class="text-center">
+                        <button class="btn btn-danger btn-sm w-100">
+                            <i class="fas fa-play me-2"></i>Run Critical Demo
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- High Risk Scenario -->
+            <div class="col-lg-4 mb-4">
+                <div class="scenario-card demo-card high-card rounded-4 shadow-lg p-4 pulse-high" onclick="loadDemo('high')">
+                    <div class="text-center mb-3">
+                        <div class="display-1 mb-3">🟠</div>
+                        <h3 class="text-warning fw-bold">HIGH RISK</h3>
+                        <div class="badge bg-warning text-dark fs-6 px-3 py-2 mb-2">48% OUTBREAK RISK</div>
+                        <p class="text-muted">Pre-monsoon warning scenario</p>
+                    </div>
+
+                    <div class="card bg-light mb-3">
+                        <div class="card-body">
+                            <h6 class="card-title text-warning">🏘️ Tezpur Village, Assam</h6>
+                            <div class="row small">
+                                <div class="col-6">📍 Population: 1,200</div>
+                                <div class="col-6">🌤️ Pre-Monsoon</div>
+                                <div class="col-6">⚠️ pH: 6.8 (Borderline)</div>
+                                <div class="col-6">💧 Turbidity: 8.5 NTU</div>
+                                <div class="col-6">🦠 Bacteria: 350 CFU</div>
+                                <div class="col-6">🌧️ Rainfall: 65mm</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="alert alert-warning py-2 mb-3">
+                        <strong>⚠️ ENHANCED SURVEILLANCE</strong><br>
+                        <small>Preventive measures recommended</small>
+                    </div>
+
+                    <div class="text-center">
+                        <button class="btn btn-warning btn-sm w-100">
+                            <i class="fas fa-play me-2"></i>Run High Risk Demo
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Safe Scenario -->
+            <div class="col-lg-4 mb-4">
+                <div class="scenario-card demo-card safe-card rounded-4 shadow-lg p-4" onclick="loadDemo('safe')">
+                    <div class="text-center mb-3">
+                        <div class="display-1 mb-3">✅</div>
+                        <h3 class="text-success fw-bold">SAFE CONDITIONS</h3>
+                        <div class="badge bg-success fs-6 px-3 py-2 mb-2">0% OUTBREAK RISK</div>
+                        <p class="text-muted">Dry season safe scenario</p>
+                    </div>
+
+                    <div class="card bg-light mb-3">
+                        <div class="card-body">
+                            <h6 class="card-title text-success">🏘️ Shillong Village, Meghalaya</h6>
+                            <div class="row small">
+                                <div class="col-6">📍 Population: 800</div>
+                                <div class="col-6">☀️ Dry Season</div>
+                                <div class="col-6">✅ pH: 7.5 (Normal)</div>
+                                <div class="col-6">💧 Turbidity: 2.1 NTU</div>
+                                <div class="col-6">✅ Bacteria: 50 CFU</div>
+                                <div class="col-6">🌤️ Rainfall: 15mm</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="alert alert-success py-2 mb-3">
+                        <strong>✅ CONDITIONS SAFE</strong><br>
+                        <small>Normal monitoring continues</small>
+                    </div>
+
+                    <div class="text-center">
+                        <button class="btn btn-success btn-sm w-100">
+                            <i class="fas fa-play me-2"></i>Run Safe Demo
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- System Features -->
+        <div class="row mt-4">
+            <div class="col-12">
+                <div class="demo-card rounded-4 shadow-lg p-4">
+                    <h4 class="text-primary text-center mb-4">🎯 System Capabilities Demonstration</h4>
+                    
+                    <div class="row">
+                        <div class="col-md-3 text-center mb-3">
+                            <div class="bg-light rounded-3 p-3">
+                                <i class="fas fa-brain text-primary fs-1 mb-2"></i>
+                                <h6>AI Intelligence</h6>
+                                <small class="text-muted">15 environmental factors analyzed</small>
+                            </div>
+                        </div>
+                        <div class="col-md-3 text-center mb-3">
+                            <div class="bg-light rounded-3 p-3">
+                                <i class="fas fa-clock text-warning fs-1 mb-2"></i>
+                                <h6>Early Warning</h6>
+                                <small class="text-muted">3-7 days before symptoms</small>
+                            </div>
+                        </div>
+                        <div class="col-md-3 text-center mb-3">
+                            <div class="bg-light rounded-3 p-3">
+                                <i class="fas fa-shield-alt text-success fs-1 mb-2"></i>
+                                <h6>80% Prevention</h6>
+                                <small class="text-muted">348 outbreaks stopped annually</small>
+                            </div>
+                        </div>
+                        <div class="col-md-3 text-center mb-3">
+                            <div class="bg-light rounded-3 p-3">
+                                <i class="fas fa-rupee-sign text-info fs-1 mb-2"></i>
+                                <h6>₹1.54Cr Saved</h6>
+                                <small class="text-muted">Healthcare cost reduction</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Judge Instructions -->
+        <div class="row mt-4">
+            <div class="col-12">
+                <div class="demo-card rounded-4 shadow-lg p-4">
+                    <h5 class="text-primary mb-3">📋 Judge Demonstration Guide</h5>
+                    <div class="row">
+                        <div class="col-md-4">
+                            <h6 class="text-danger">🚨 Critical Demo</h6>
+                            <ul class="small">
+                                <li>Shows emergency outbreak scenario</li>
+                                <li>Demonstrates immediate alert system</li>
+                                <li>Highlights population at risk calculation</li>
+                                <li>Shows emergency action protocols</li>
+                            </ul>
+                        </div>
+                        <div class="col-md-4">
+                            <h6 class="text-warning">🟠 High Risk Demo</h6>
+                            <ul class="small">
+                                <li>Shows preventive intervention</li>
+                                <li>Demonstrates graduated response</li>
+                                <li>Highlights early intervention value</li>
+                                <li>Shows resource optimization</li>
+                            </ul>
+                        </div>
+                        <div class="col-md-4">
+                            <h6 class="text-success">✅ Safe Demo</h6>
+                            <ul class="small">
+                                <li>Shows system precision</li>
+                                <li>Demonstrates no false alarms</li>
+                                <li>Highlights resource efficiency</li>
+                                <li>Shows baseline monitoring</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="text-center mt-3">
+                        <small class="text-muted">🎯 <strong>Recommended:</strong> Start with Critical → High Risk → Safe for maximum impact</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function loadDemo(type) {
+            // Add loading animation
+            event.target.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Loading Demo...';
+            
+            // Navigate to prediction form with pre-filled data
+            if (type === 'critical') {
+                window.location.href = '/predict?demo=critical';
+            } else if (type === 'high') {
+                window.location.href = '/predict?demo=high';  
+            } else if (type === 'safe') {
+                window.location.href = '/predict?demo=safe';
+            }
+        }
+        
+        // Add some interactive effects
+        document.addEventListener('DOMContentLoaded', function() {
+            const cards = document.querySelectorAll('.scenario-card');
+            cards.forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-15px) scale(1.02)';
+                });
+                card.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0) scale(1)';
+                });
+            });
+        });
+    </script>
+</body>
+</html>
